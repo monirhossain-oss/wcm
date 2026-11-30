@@ -1,25 +1,26 @@
 import React from 'react';
 import { localizeValue } from '@/lib/staticPageLocalization';
 
-const BoostPricing = ({ translations, businessValues }) => {
+const BoostPricing = ({ translations, businessValues, locale = 'en' }) => {
+    const formatPrice = (price) => locale === 'fr' ? `${price} €` : `€${price}`;
     const pricingData = [
         {
             type: "Starter Boost",
-            price: `€${businessValues.starter.priceEur}`,
+            price: formatPrice(businessValues.starter.priceEur),
             duration: `${businessValues.starter.durationDays} days`,
             placement: "boosted search + category pages",
             highlight: false
         },
         {
             type: "Standard Boost",
-            price: `€${businessValues.standard.priceEur}`,
+            price: formatPrice(businessValues.standard.priceEur),
             duration: `${businessValues.standard.durationDays} days`,
-            placement: "search + category + explore sections",
+            placement: "enhanced visibility in relevant discovery sections.",
             highlight: true
         },
         {
             type: "Premium Boost",
-            price: `€${businessValues.premium.priceEur}`,
+            price: formatPrice(businessValues.premium.priceEur),
             duration: `${businessValues.premium.durationDays} days`,
             placement: "homepage + search + featured collections",
             highlight: false

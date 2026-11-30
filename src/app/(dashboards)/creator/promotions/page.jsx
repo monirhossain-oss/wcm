@@ -21,7 +21,7 @@ const api = axios.create({
 // on purchase, so they stay literal. Only the reader-facing name and description are localized.
 const BOOST_PACKAGES = [
   { id: 'starter', price: 9, days: 7 },
-  { id: 'standard', price: 19, days: 14 },
+  { id: 'standard', price: 17, days: 15 },
   { id: 'premium', price: 39, days: 30 },
 ];
 

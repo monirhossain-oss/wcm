@@ -60,7 +60,7 @@ const ListingPpc = ({ translations }) => {
                 {/* Footer Statement */}
                 <div className="mt-12 p-8 rounded-2xl bg-orange-50/50 dark:bg-orange-500/[0.02] border border-orange-100 dark:border-orange-500/10">
                     <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed text-center font-medium">
-                        Both tools allow creators to promote <span className="text-zinc-900 dark:text-zinc-200">African crafts, Asian handmade decor, cultural fashion,</span> and other creative works to a global audience.
+                        Both tools allow creators to promote to a global audience.
                     </p>
                 </div>
 
