@@ -11,8 +11,8 @@ const PayPerClick = ({ translations }) => {
             <div className="relative max-w-4xl mx-auto px-6 py-12">
                 {/* Main Heading */}
                 <h2 className="text-[35px] md:text-[40px] leading-[1.1] font-black tracking-tight text-zinc-900 dark:text-white mb-8">
-                    What is Py-Per-Click (PPC)a <br />
-                    <span className="text-[#F57C00]">Py-Per-Click (PPC)a promotion on World Culture Marketplace?</span>
+                    What is Pay-Per-Click (PPC) <br />
+                    <span className="text-[#F57C00]">Pay-Per-Click (PPC) promotion on World Culture Marketplace?</span>
                 </h2>
 
                 {/* Core Concept Description */}

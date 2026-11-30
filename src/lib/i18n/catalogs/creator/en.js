@@ -303,7 +303,7 @@ const creator = {
       starter: 'Starter Boost',
       starterDesc: 'Priority Over Free Listings',
       standard: 'Standard Boost',
-      standardDesc: 'Higher Priority Than Starter and Free Listings',
+      standardDesc: 'enhanced visibility in relevant discovery sections.',
       premium: 'Premium Boost',
       premiumDesc: 'Highest Boost Priority + Exclusive Homepage Feature',
       summary: '{days} Days · {description}',
