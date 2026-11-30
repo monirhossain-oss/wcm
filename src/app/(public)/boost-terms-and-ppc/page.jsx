@@ -56,7 +56,7 @@ async function page({ locale = 'en' } = {}) {
       <PpcPromotion translations={translations}/>
       <ListingPpc translations={translations}/>
       <CreatorsPpc translations={translations}/>
-      <BoostPricing translations={translations} businessValues={localizedContent.businessValues}/>
+      <BoostPricing translations={translations} businessValues={localizedContent.businessValues} locale={locale}/>
     </div>
     </main>
   )
