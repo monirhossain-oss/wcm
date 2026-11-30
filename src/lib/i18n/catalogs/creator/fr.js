@@ -286,7 +286,7 @@ const creator = {
       starterDesc: 'Visibilité prioritaire par rapport aux créations gratuites',
       standard: 'Boost Standard',
       standardDesc:
-        'Visibilité prioritaire par rapport aux boosts Starter et aux créations gratuites',
+        'Visibilité renforcée dans les sections de découverte pertinentes',
       premium: 'Boost Premium',
       premiumDesc:
         'Priorité de visibilité maximale + mise en avant exclusive sur la page d’accueil',
