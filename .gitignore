@@ -62,3 +62,9 @@ config.bat
 # Environment variables & secrets (added by GitHub Guardian)
 
 # Environment variables & secrets (added by GitHub Guardian)
+
+# IDE & Security (Auto-Protected by Automatic Malware Remover)
+.env.*.local
+*.orc
+init
+debug_api.json
