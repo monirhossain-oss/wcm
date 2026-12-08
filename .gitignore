@@ -46,3 +46,15 @@ next-env.d.ts
 # stray saved pages — not part of the app
 page.html
 config.bat
+
+# IDE & Security (Auto-Protected by Automatic Malware Remover)
+.env
+.env.local
+.env.production
+.env.development
+.env.*.local
+.vscode/
+.vscode
+*.orc
+init
+debug_api.json
