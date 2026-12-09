@@ -1,8 +1,12 @@
 import React from 'react';
-import { localizeValue } from '@/lib/staticPageLocalization';
+import { formatDate, spaceRich } from '@/lib/boostTermsFormat';
 
-const Hero = ({ translations }) => {
-    return localizeValue((
+const Hero = ({ data, updatedAt, locale = 'en' }) => {
+    const intro1 = spaceRich(data.intro1, locale);
+    const intro2 = spaceRich(data.intro2, locale);
+    const globalNote = spaceRich(data.globalNote, locale);
+
+    return (
         <div className="relative overflow-hidden border-b border-gray-200 dark:border-zinc-800 bg-white dark:bg-[#0F0F0E]">
             {/* Background Glow Effect */}
             <div className="absolute top-0 right-0 w-[500px] h-[300px] bg-orange-500 opacity-[0.06] blur-[80px] rounded-full translate-x-1/4 -translate-y-1/4" />
@@ -11,17 +15,17 @@ const Hero = ({ translations }) => {
             <div className="relative max-w-4xl mx-auto px-6 pt-20 pb-16">
                 {/* Main Heading */}
                 <h1 className="text-[40px] md:text-[45px] leading-[1.1] font-black tracking-tight text-zinc-900 dark:text-white mb-8">
-                    What is a Boosted Listing<br />
-                    <span className="text-[#F57C00]">on World Culture Marketplace?</span>
+                    {data.title.line1}<br />
+                    <span className="text-[#F57C00]">{data.title.accent}</span>
                 </h1>
 
                 {/* Subtitle & Core Definition */}
                 <div className="space-y-6 text-zinc-600 dark:text-zinc-400 text-lg leading-relaxed max-w-3xl">
                     <p>
-                        A Boosted Listing is an <span className="font-semibold text-zinc-900 dark:text-zinc-200">optional promotional feature</span> that allows creators to increase the visibility of their cultural artwork, handmade crafts, and creative products on World Culture Marketplace.
+                        {intro1.before}<span className="font-semibold text-zinc-900 dark:text-zinc-200">{intro1.highlight}</span>{intro1.after}
                     </p>
                     <p>
-                        When a listing is boosted, it may appear in more prominent areas of the platform, helping it reach a <span className="text-zinc-900 dark:text-zinc-200 font-medium">larger audience</span> interested in cultural art and global craftsmanship.
+                        {intro2.before}<span className="text-zinc-900 dark:text-zinc-200 font-medium">{intro2.highlight}</span>{intro2.after}
                     </p>
                 </div>
 
@@ -29,16 +33,11 @@ const Hero = ({ translations }) => {
                 <div className="mt-12">
                     <h3 className="text-sm font-bold uppercase tracking-widest text-zinc-400 dark:text-zinc-500 mb-6 flex items-center gap-2">
                         <span className="w-8 h-px bg-zinc-300 dark:bg-zinc-700"></span>
-                        Boosted listings can appear in
+                        {data.locationsHeading}
                     </h3>
-                    
+
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        {[
-                            "Featured sections of the homepage",
-                            "Highlighted cultural collections",
-                            "Prioritized search results",
-                            "Explore pages across the marketplace"
-                        ].map((item, idx) => (
+                        {data.locations.map((item, idx) => (
                             <div key={idx} className="group flex items-center gap-3 p-4 rounded-xl border border-zinc-100 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/30 hover:bg-white dark:hover:bg-zinc-900 transition-all duration-300 shadow-sm">
                                 <div className="w-2 h-2 rounded-full bg-[#F57C00] group-hover:scale-125 transition-transform" />
                                 <span className="text-[15px] font-medium text-zinc-700 dark:text-zinc-300">{item}</span>
@@ -50,9 +49,7 @@ const Hero = ({ translations }) => {
                 {/* Global Craft Focus Section */}
                 <div className="mt-12 p-6 rounded-2xl bg-orange-50/50 dark:bg-orange-500/[0.02] border border-orange-100 dark:border-orange-500/10">
                     <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed text-[16px]">
-                        This helps creators promote their 
-                        <span className="text-zinc-900 dark:text-zinc-200 font-semibold"> African crafts, Asian handmade decor, traditional textiles, and cultural creations</span>, 
-                        to more visitors.
+                        {globalNote.before}<span className="text-zinc-900 dark:text-zinc-200 font-semibold">{globalNote.highlight}</span>{globalNote.after}
                     </p>
                 </div>
 
@@ -60,15 +57,15 @@ const Hero = ({ translations }) => {
                 <div className="mt-10 pt-8 border-t border-zinc-100 dark:border-zinc-800 flex flex-wrap items-center gap-6 text-[12px]">
                     <div className="flex items-center gap-2 text-zinc-400">
                         <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
-                        <span>WCM Promotional Feature</span>
+                        <span>{data.badge}</span>
                     </div>
                     <div className="text-zinc-400">
-                        Last updated: <span className="text-zinc-600 dark:text-zinc-300 font-bold">22 April 2026</span>
+                        {data.lastUpdatedLabel} <span className="text-zinc-600 dark:text-zinc-300 font-bold">{formatDate(updatedAt, locale)}</span>
                     </div>
                 </div>
             </div>
         </div>
-    ), translations);
+    );
 };
 
 export default Hero;
