@@ -65,6 +65,11 @@ const customizerSubItems = [
     path: '/admin/manage-footer',
     icon: TbLayoutBottombarCollapse,
   },
+  {
+  name: 'Manage Boost Terms',
+  path: '/admin/manage-boost-terms',
+  icon: FiTrendingUp,
+},
 ];
 
 export default function AdminLayout({ children }) {
