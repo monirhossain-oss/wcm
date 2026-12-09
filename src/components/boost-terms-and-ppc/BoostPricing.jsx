@@ -1,33 +1,21 @@
 import React from 'react';
-import { localizeValue } from '@/lib/staticPageLocalization';
+import { formatPrice } from '@/lib/boostTermsFormat';
 
-const BoostPricing = ({ translations, businessValues, locale = 'en' }) => {
-    const formatPrice = (price) => locale === 'fr' ? `${price} €` : `€${price}`;
-    const pricingData = [
-        {
-            type: "Starter Boost",
-            price: formatPrice(businessValues.starter.priceEur),
-            duration: `${businessValues.starter.durationDays} days`,
-            placement: "boosted search + category pages",
-            highlight: false
-        },
-        {
-            type: "Standard Boost",
-            price: formatPrice(businessValues.standard.priceEur),
-            duration: `${businessValues.standard.durationDays} days`,
-            placement: "enhanced visibility in relevant discovery sections.",
-            highlight: true
-        },
-        {
-            type: "Premium Boost",
-            price: formatPrice(businessValues.premium.priceEur),
-            duration: `${businessValues.premium.durationDays} days`,
-            placement: "homepage + search + featured collections",
-            highlight: false
-        }
+const BoostPricing = ({ data, businessValues, locale = 'en' }) => {
+    const plans = [
+        { key: 'starter', highlight: false },
+        { key: 'standard', highlight: true },
+        { key: 'premium', highlight: false },
     ];
+    const pricingData = plans.map(({ key, highlight }) => ({
+        type: data[key].name,
+        price: formatPrice(businessValues[key].priceEur, locale),
+        duration: `${businessValues[key].durationDays} ${data.durationUnit}`,
+        placement: data[key].placement,
+        highlight,
+    }));
 
-    return localizeValue((
+    return (
         <div className="relative overflow-hidden border-b rounded-2xl border-gray-200 dark:border-zinc-800 bg-white dark:bg-[#0F0F0E] rounded-2xl">
             {/* Background Glow Effect */}
             {/* <div className="absolute top-0 right-0 w-[500px] h-[300px] bg-orange-500 opacity-[0.06] blur-[80px] rounded-full translate-x-1/4 -translate-y-1/4" />
@@ -37,9 +25,9 @@ const BoostPricing = ({ translations, businessValues, locale = 'en' }) => {
                 {/* Heading */}
                 <div className="mb-12">
                     <h2 className="text-[40px] md:text-[45px] leading-[1.1] font-black tracking-tight text-zinc-900 dark:text-white mb-4">
-                        Boost <span className="text-[#F57C00]">Pricing Table</span>
+                        {data.title.line1} <span className="text-[#F57C00]">{data.title.accent}</span>
                     </h2>
-                    <p className="text-zinc-500 dark:text-zinc-400">Choose the right boost plan for your cultural creations.</p>
+                    <p className="text-zinc-500 dark:text-zinc-400">{data.subtitle}</p>
                 </div>
 
                 {/* Pricing Table (Desktop) */}
@@ -47,10 +35,10 @@ const BoostPricing = ({ translations, businessValues, locale = 'en' }) => {
                     <table className="w-full text-left border-collapse">
                         <thead>
                             <tr className="bg-zinc-50 dark:bg-zinc-800/50">
-                                <th className="p-6 text-sm font-bold uppercase tracking-wider text-zinc-500">Boost Type</th>
-                                <th className="p-6 text-sm font-bold uppercase tracking-wider text-zinc-500">Price</th>
-                                <th className="p-6 text-sm font-bold uppercase tracking-wider text-zinc-500">Duration</th>
-                                <th className="p-6 text-sm font-bold uppercase tracking-wider text-zinc-500">Placement</th>
+                                <th className="p-6 text-sm font-bold uppercase tracking-wider text-zinc-500">{data.columnBoostType}</th>
+                                <th className="p-6 text-sm font-bold uppercase tracking-wider text-zinc-500">{data.columnPrice}</th>
+                                <th className="p-6 text-sm font-bold uppercase tracking-wider text-zinc-500">{data.columnDuration}</th>
+                                <th className="p-6 text-sm font-bold uppercase tracking-wider text-zinc-500">{data.columnPlacement}</th>
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800">
@@ -76,11 +64,11 @@ const BoostPricing = ({ translations, businessValues, locale = 'en' }) => {
                             </div>
                             <div className="space-y-2 text-sm">
                                 <div className="flex justify-between">
-                                    <span className="text-zinc-500">Duration:</span>
+                                    <span className="text-zinc-500">{data.durationLabel}</span>
                                     <span className="text-zinc-800 dark:text-zinc-300 font-bold">{plan.duration}</span>
                                 </div>
                                 <div className="pt-2 border-t border-zinc-100 dark:border-zinc-800">
-                                    <span className="text-zinc-500 block mb-1">Placement:</span>
+                                    <span className="text-zinc-500 block mb-1">{data.placementLabel}</span>
                                     <span className="text-zinc-800 dark:text-zinc-300 italic">{plan.placement}</span>
                                 </div>
                             </div>
@@ -91,11 +79,11 @@ const BoostPricing = ({ translations, businessValues, locale = 'en' }) => {
                 {/* Footer Meta */}
                 <div className="mt-10 flex items-center gap-3 text-[11px] font-bold text-zinc-400 uppercase tracking-widest">
                     <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
-                    Official WCM Pricing • 2026
+                    {data.footer}
                 </div>
             </div>
         </div>
-    ), translations);
+    );
 };
 
 export default BoostPricing;
